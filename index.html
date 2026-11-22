@@ -2,14 +2,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Briatti | AI and data systems for business</title>
-  <meta name="description" content="Briatti is an AI engineering practice: models, pipelines and agents built on the data you already have, workflows automated end to end, and the running cost optimised. Fixed prices from &euro;5,000.">
+  <meta name="description" content="Briatti is an AI engineering practice: models, pipelines and agents built on the data you already have, workflows automated end to end, and the running cost optimised. Published starting prices from &euro;5,000.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Roberto Arce">
   <link rel="canonical" href="https://www.briatti.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Briatti">
   <meta property="og:title" content="Briatti | AI and data systems for business">
-  <meta property="og:description" content="An AI engineering practice: data systems, workflow automation and optimisation. Dashboards, cited document Q&amp;A and agents, built on the data you already have. Prices published, zero-risk first build.">
+  <meta property="og:description" content="An AI engineering practice: data systems, workflow automation and optimisation. Dashboards, cited document Q&amp;A and agents, built on the data you already have. Published starting prices and a no-cost first build, scoped in writing.">
   <meta property="og:url" content="https://www.briatti.com/">
   <meta property="og:image" content="https://www.briatti.com/img/og.png">
   <meta property="og:image:width" content="1200">
@@ -887,6 +887,12 @@
       display: flex; align-items: center; justify-content: center;
     }
     .chat-send svg { width: 15px; height: 15px; }
+    /* a simulation notice the visitor cannot miss, inside the frame it describes */
+    .chat-note {
+      padding: 11px 18px; border-top: 1px solid var(--line); background: var(--paper);
+      font-size: 12px; line-height: 1.5; color: var(--ink-3);
+    }
+    .chat-note strong { color: var(--ink-2); font-weight: 600; }
     /* the transcripts are complete in the markup; this only styles the playback */
     .chat-step { transition: opacity .28s var(--e-out), transform .28s var(--e-out); }
     .js-play .chat-step { opacity: 0; transform: translateY(8px); }
@@ -1027,6 +1033,25 @@
     .contact-form .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .contact-form label { font-size: 13px; font-weight: 600; color: var(--ink); }
     .contact-form label span { font-weight: 500; color: var(--ink-3); }
+    /* the consent rows are labels in their own right, so the whole line is a hit target */
+    .contact-form .check {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--ink-2); cursor: pointer;
+    }
+    .contact-form .check input {
+      width: 18px; height: 18px; margin: 1px 0 0; flex: none;
+      accent-color: var(--cobalt); cursor: pointer;
+    }
+    .contact-form .check span { font-weight: 500; color: var(--ink-2); }
+    .contact-form .check a { color: var(--cobalt); }
+    #contact .contact-form .field-hint {
+      margin: 0; max-width: none; font-size: 12px; line-height: 1.45;
+      color: var(--ink-3); text-align: left;
+    }
+    .contact-form .req { font-weight: 600; color: var(--ink); }
+    .contact-form input[type="checkbox"]:focus-visible {
+      outline: 2px solid var(--cobalt); outline-offset: 2px;
+    }
     .contact-form input, .contact-form textarea {
       font: inherit; font-size: 15px; color: var(--ink); background: var(--paper-2);
       border: 1px solid var(--line-2); border-radius: var(--r); padding: 11px 13px; width: 100%;
@@ -1210,7 +1235,7 @@
 
       <ul class="proof">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>Published starting prices</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>First build at zero risk</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>No-cost first build, scoped in writing</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>One team from question to production</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>A one-week diagnostic to start</li>
       </ul>
@@ -1322,7 +1347,7 @@
     <div class="container">
       <div class="sec-head">
         <h2 id="services-h">Services and packages</h2>
-        <p>Four concrete offers, one practice behind them: AI engineering, automation and optimisation. Fixed-price offers, published starting prices.</p>
+        <p>Four concrete offers, one practice behind them: AI engineering, automation and optimisation. Published starting prices, fixed in a written proposal.</p>
       </div>
       <div class="offers">
         <article class="offer offer-tinted span-7" id="offer-audit" data-reveal>
@@ -1492,7 +1517,7 @@
           </a>
           <div class="demo-copy">
             <h3>Executive Dashboard</h3>
-            <p>Live KPI dashboard with revenue forecasting, customer analytics, AI insights and segment filtering. Built on real-shaped data, so try the date picker and the filters.</p>
+            <p>Interactive KPI dashboard demo with revenue forecasting, customer analytics, AI insights and segment filtering. Built on synthetic data shaped like a real business, so try the date picker and the filters.</p>
             <a class="btn btn-primary" href="demo.html">View the dashboard</a>
           </div>
         </article>
@@ -1513,7 +1538,7 @@
                   <label class="chat-use"><input class="chat-pick" type="radio" name="chatcase" id="cu-4" data-panel="#p4"><svg aria-hidden="true"><use href="#i-folder"/></svg><span class="chat-use-n">Invoice register</span><span class="chat-use-m">4 files</span></label>
                   <label class="chat-use"><input class="chat-pick" type="radio" name="chatcase" id="cu-5" data-panel="#p5"><svg aria-hidden="true"><use href="#i-folder"/></svg><span class="chat-use-n">Plant manuals</span><span class="chat-use-m">22 files</span></label>
                 </div>
-                <p class="chat-side-f">Indexed today</p>
+                <p class="chat-side-f">Indexed for this example</p>
               </div>
               <div class="chat-thread">
                 <div class="chat-panel p1" id="p1">
@@ -1693,6 +1718,7 @@
                   <span>Ask a question about these files&hellip;</span>
                   <span class="chat-send"><svg><use href="#i-send"/></svg></span>
                 </div>
+                <p class="chat-note"><strong>Simulated example.</strong> The files, answers and citations are invented. No client data is used.</p>
               </div>
             </div>
           </div>
@@ -1842,7 +1868,7 @@
         </details>
         <details>
           <summary>What if the pilot does not work out?<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-          <p>You owe nothing. The first solution is built at no cost, and if you are not happy with it we stop there. That is the whole point of running it that way.</p>
+          <p>You owe nothing for the pilot. The first solution is built at no cost, and if you are not happy with it we stop there. That is the whole point of running it that way.</p>
         </details>
         <details>
           <summary>Will you sign an NDA?<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
@@ -1857,10 +1883,10 @@
   </section>
   <section id="pilot" class="band-pilot" aria-labelledby="pilot-h">
     <div class="container">
-      <p class="pill">Zero-Risk Pilot</p>
+      <p class="pill">No-Cost Pilot</p>
       <h2 id="pilot-h">Your first build, at no cost</h2>
-      <p>We build your first solution at no cost. You invest one short call to explain your needs; we do the rest. If you are happy, we discuss what comes next. If not, you owe nothing.</p>
-      <a class="btn btn-primary" href="#contact" data-ab-copy="pilot.cta">Claim the free pilot</a>
+      <p>We build your first solution at no cost. You invest one short call to explain your needs; we do the rest. If it is useful, we agree the next step in writing. If not, you owe nothing for the pilot.</p>
+      <a class="btn btn-primary" href="#contact" data-ab-copy="pilot.cta">Request the free pilot</a>
       <p class="cta-alt">Prefer email? <a href="mailto:contact@briatti.com">contact@briatti.com</a>.</p>
     </div>
   </section>
@@ -1903,6 +1929,10 @@
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="source" value="contact section">
+        <input type="hidden" name="terms_version" value="1.0 (5 November 2026)">
+        <input type="hidden" name="privacy_version" value="1.1 (22 November 2026)">
+        <input type="hidden" name="terms_accepted_at" id="cf-accepted-at" value="">
+        <input type="hidden" name="marketing_consent" id="cf-marketing-consent" value="no">
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="field-row">
           <div class="field">
@@ -1928,6 +1958,24 @@
         <div class="field">
           <label for="cf-message">How would you like to be helped?</label>
           <textarea id="cf-message" name="message" rows="4" required></textarea>
+        </div>
+        <!-- The privacy/terms box is required and is the record of acceptance. The marketing box
+             is separate, unchecked, and never a condition of sending the form. Both versions and
+             the acceptance time travel with the message to the mailbox. -->
+        <div class="field">
+          <label class="check" for="cf-terms">
+            <input id="cf-terms" name="terms_accepted" type="checkbox" required
+                   aria-describedby="cf-terms-hint">
+            <span>I agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a>. <span class="req">Required.</span></span>
+          </label>
+          <p class="field-hint" id="cf-terms-hint">We record the version and the time you accepted. We use your details only to answer you.</p>
+        </div>
+        <div class="field">
+          <label class="check" for="cf-marketing">
+            <input id="cf-marketing" type="checkbox">
+            <span>Send me occasional updates about Briatti. <span>Optional</span> — you can unsubscribe at any time.</span>
+          </label>
+          <p class="field-hint">We do not add you to a list unless you tick this box.</p>
         </div>
         <button class="btn btn-primary" type="submit" data-ab-copy="form.submit">Request a callback</button>
         <p class="form-status" role="status" aria-live="polite"></p>
@@ -1955,7 +2003,10 @@
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
       <a href="mailto:contact@briatti.com">contact@briatti.com</a>
-      <a href="legal.html">Legal &amp; privacy</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="legal.html">Legal &amp; contact</a>
+      <a href="licenses.html">Licenses</a>
     </nav>
     <p>AI and data systems for business &middot; &copy; 2026 Briatti</p>
   </div></footer><script>
@@ -2157,6 +2208,12 @@
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         if (form.elements._honey && form.elements._honey.value) return;   // a bot filled the trap
+        // the acceptance record: version fields are fixed in the markup, the time is set here
+        var acceptedAt = form.querySelector('#cf-accepted-at');
+        if (acceptedAt) acceptedAt.value = new Date().toISOString();
+        var marketingBox = form.querySelector('#cf-marketing');
+        var marketingField = form.querySelector('#cf-marketing-consent');
+        if (marketingField) marketingField.value = marketingBox && marketingBox.checked ? 'yes' : 'no';
         var data = {};
         var entries = new FormData(form);
         entries.forEach(function (value, key) { data[key] = value; });

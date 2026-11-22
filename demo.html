@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Briatti — Executive Dashboard</title>
-  <meta name="description" content="A working executive dashboard demo by Briatti: revenue forecasting, customer analytics, segment filtering and AI-generated diagnostics over real-shaped data.">
+  <meta name="description" content="A working executive dashboard demo by Briatti: revenue forecasting, customer analytics, segment filtering and AI-generated diagnostics over synthetic data.">
   <link rel="canonical" href="https://www.briatti.com/demo.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Briatti Dashboard Demo">
@@ -81,14 +81,14 @@
     .sb-logo { width:32px; height:32px; border-radius:8px; background:rgba(249,115,22,.12); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
     .sb-logo svg { width:16px; height:16px; }
     .sb-brand-text { font-size:14px; font-weight:700; color:#fff; letter-spacing:-.02em; }
-    .sb-brand-text span { color:rgba(255,255,255,.4); font-weight:400; }
+    .sb-brand-text span { color:rgba(255,255,255,.62); font-weight:400; }
     .sb-nav { flex:1; padding:8px 10px; display:flex; flex-direction:column; gap:2px; overflow-y:auto; }
-    .sb-item { display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:var(--radius-sm); color:rgba(255,255,255,.45); font-size:13px; font-weight:500; cursor:pointer; transition:all .15s; background:none; border:none; font-family:inherit; width:100%; text-align:left; }
-    .sb-item:hover { background:var(--sidebar-hover); color:rgba(255,255,255,.7); }
+    .sb-item { display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:var(--radius-sm); color:rgba(255,255,255,.68); font-size:13px; font-weight:500; cursor:pointer; transition:all .15s; background:none; border:none; font-family:inherit; width:100%; text-align:left; }
+    .sb-item:hover { background:var(--sidebar-hover); color:rgba(255,255,255,.9); }
     .sb-item.active { background:var(--sidebar-active); color:var(--accent-on-dark); }
     .sb-item svg { width:18px; height:18px; flex-shrink:0; }
     .sb-item .sb-badge { margin-left:auto; font-size:11px; padding:1px 7px; border-radius:100px; background:var(--accent); color:#fff; font-weight:600; }
-    .sb-footer { padding:10px 16px; border-top:1px solid rgba(255,255,255,.06); font-size:11px; color:rgba(255,255,255,.25); }
+    .sb-footer { padding:10px 16px; border-top:1px solid rgba(255,255,255,.06); font-size:11px; color:rgba(255,255,255,.6); }
     .sb-back-link { color:var(--accent-on-dark); text-decoration:none; transition:opacity .15s; }
     .sb-back-link:hover { opacity:.7; }
     .top-back-link { position:fixed; top:12px; right:16px; font-size:14px; font-weight:600; color:var(--accent); text-decoration:none; z-index:1001; background:var(--card); padding:7px 16px; border-radius:var(--radius-sm); border:1px solid var(--border); box-shadow:var(--shadow-sm); transition:all .15s; display:flex; align-items:center; gap:5px; }
@@ -192,7 +192,7 @@
     .di-sub { font-size:12px; color:var(--text2); margin-top:2px; }
     .di-tag { font-size:11px; padding:2px 8px; border-radius:100px; font-weight:500; flex-shrink:0; }
     .di-tag.good { background:var(--green-light); color:var(--green); }
-    .di-tag.warn { background:var(--orange-light); color:var(--orange); }
+    .di-tag.warn { background:var(--orange-light); color:#92400E; }
     .di-tag.bad { background:var(--red-light); color:var(--red); }
 
     .main-analytics { display:grid; grid-template-columns:1fr 320px; gap:16px; min-height:380px; }
@@ -277,6 +277,9 @@
     .report-card p { font-size:12px; color:var(--text2); line-height:1.5; margin-bottom:12px; }
     .report-card .rc-btn { padding:6px 16px; border-radius:var(--radius-sm); font-size:11px; font-weight:600; font-family:inherit; cursor:pointer; transition:all .15s; border:1px solid var(--border); background:var(--card); color:var(--text2); }
     .report-card .rc-btn:hover { border-color:var(--accent); color:var(--accent); }
+    /* a real status line instead of a browser popup: the demo says what it cannot do */
+    .demo-action-status { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--text2); }
+    .demo-action-status:empty { display: none; }
 
     table.export-table { width:100%; border-collapse:collapse; font-size:13px; }
     table.export-table th { text-align:left; padding:10px 14px; font-size:11px; font-weight:500; color:var(--text3); text-transform:uppercase; letter-spacing:.04em; border-bottom:1px solid var(--border); }
@@ -439,7 +442,7 @@
   <div class="app-inner">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar" aria-label="Main navigation">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
       <div class="sb-brand"><div class="sb-logo"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-on-dark)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14 8L20 8L15.5 12L17.5 18L12 14.5L6.5 18L8.5 12L4 8L10 8L12 2Z"/></svg></div><div class="sb-brand-text">Briatti <span>Dash</span></div></div>
       <nav class="sb-nav" aria-label="Sidebar">
         <button class="sb-item active" data-section="overview" onclick="setActiveSection('overview')" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Overview</span></button>
@@ -449,7 +452,7 @@
         <button class="sb-item" data-section="insights" onclick="setActiveSection('insights')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>Insights</span><span class="sb-badge">3</span></button>
         <button class="sb-item" data-section="reports" onclick="setActiveSection('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Reports</span></button>
       </nav>
-      <div class="sb-footer"><a href="index.html" class="sb-back-link">Back to briatti.com</a> &middot; <a href="legal.html" class="sb-back-link">Legal &amp; privacy</a></div>
+      <div class="sb-footer"><a href="index.html" class="sb-back-link">Back to briatti.com</a> &middot; <a href="privacy.html" class="sb-back-link">Privacy</a> &middot; <a href="terms.html" class="sb-back-link">Terms</a> &middot; <a href="legal.html" class="sb-back-link">Legal</a></div>
     </aside>
 
     <!-- MAIN -->
@@ -462,7 +465,7 @@
           <div class="sub" id="pageSub">Executive business overview</div>
           <p class="demo-note"><strong>Demo data.</strong> Every figure here is invented to show the interface. None of it is a client&rsquo;s results.</p>
         </div>
-        <div class="h-right" id="headerControls"></div><button class="hamburger" onclick="toggleSidebar()" aria-label="Toggle menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <div class="h-right" id="headerControls"></div><button class="hamburger" type="button" onclick="toggleSidebar()" aria-label="Toggle menu" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
       </header>
 
       <div class="scroll">
@@ -485,7 +488,7 @@
           </section>
           <section aria-label="Main analytics" class="main-analytics">
             <div class="chart-card"><div class="chart-hdr"><h2>Revenue &amp; Forecast</h2><div class="legend"><span class="act">Actual</span><span class="fct">Forecast</span><span class="tgt">Target</span></div></div><div class="chart-body"><canvas id="mainChart" aria-label="Revenue and forecast chart" role="img"></canvas><div class="chart-annotation"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M4 19l16 0" /> <path d="M4 15l4 -6l4 2l4 -5l4 4" /></svg> <strong>+22.3%</strong> YoY · Forecast peak: <strong>€348K</strong></div></div></div>
-            <div class="insights-panel"><div class="insights-hdr"><h2>AI Insights</h2><span>Updated 2m ago</span></div><div class="insights-scroll">
+            <div class="insights-panel"><div class="insights-hdr"><h2>AI Insights</h2><span>Sample AI-generated output</span></div><div class="insights-scroll">
               <div class="isect"><div class="isect-title">Opportunities</div>
                 <div class="iitem"><div class="ii-top"><div class="ii-dot green"></div><span class="ii-title">Premium tier launch</span></div><div class="ii-desc">Revenue ceiling can be broken with a €249/mo enterprise plan.</div><div class="ii-foot green">Impact: +€48K/yr</div></div>
                 <div class="iitem"><div class="ii-top"><div class="ii-dot green"></div><span class="ii-title">Content channel scaling</span></div><div class="ii-desc">Content CAC is 30% lower than social — reallocation could save 12%.</div><div class="ii-foot green">Impact: −€5 CAC</div></div></div>
@@ -499,16 +502,16 @@
             </div></div>
           </section>
           <section aria-label="Diagnostics" class="bottom-sect" style="display:flex;flex-direction:column;gap:12px">
-            <div class="seg-control" role="tablist">
-              <button class="seg-btn active" role="tab" aria-selected="true" onclick="setDiagTab('revenue')">Revenue</button>
-              <button class="seg-btn" role="tab" aria-selected="false" onclick="setDiagTab('customers')">Customers</button>
-              <button class="seg-btn" role="tab" aria-selected="false" onclick="setDiagTab('retention')">Retention</button>
-              <button class="seg-btn" role="tab" aria-selected="false" onclick="setDiagTab('channels')">Channels</button>
+            <div class="seg-control" role="tablist" aria-label="Diagnostics">
+              <button class="seg-btn active" id="tab-revenue" role="tab" aria-selected="true" aria-controls="pane-revenue" tabindex="0" onclick="setDiagTab('revenue')">Revenue</button>
+              <button class="seg-btn" id="tab-customers" role="tab" aria-selected="false" aria-controls="pane-customers" tabindex="-1" onclick="setDiagTab('customers')">Customers</button>
+              <button class="seg-btn" id="tab-retention" role="tab" aria-selected="false" aria-controls="pane-retention" tabindex="-1" onclick="setDiagTab('retention')">Retention</button>
+              <button class="seg-btn" id="tab-channels" role="tab" aria-selected="false" aria-controls="pane-channels" tabindex="-1" onclick="setDiagTab('channels')">Channels</button>
             </div>
-            <div class="diag-pane" data-diag="revenue"><div class="diag-grid"><div class="diag-cards"><div class="diag-card"><div class="dc-label">Gross Revenue</div><div class="dc-value blue">€284,650</div><div class="dc-change up">↑ 12.3% vs Sep</div></div><div class="diag-card"><div class="dc-label">Gross Margin</div><div class="dc-value green">60%</div><div class="dc-change up">+2.1pp vs Sep</div></div><div class="diag-card"><div class="dc-label">Net Profit</div><div class="dc-value green">€102,474</div><div class="dc-change up">↑ 15.7% vs Sep</div></div><div class="diag-card"><div class="dc-label">Nov Forecast</div><div class="dc-value blue">€312K</div><div class="dc-change up">+9.6% vs Oct</div></div></div><div class="diag-side"><div class="diag-side-card"><h3>Cost Breakdown</h3><div class="sc-row"><span class="scl">COGS</span><span class="scr" style="color:var(--red)">€113,860</span></div><div class="sc-row"><span class="scl">Operating Costs</span><span class="scr" style="color:var(--orange)">€68,316</span></div><div class="sc-total"><span class="scl">Total Costs</span><span class="scr">€182,176</span></div></div></div></div></div>
-            <div class="diag-pane hidden" data-diag="customers"><div class="diag-grid"><div class="diag-cards"><div class="diag-card"><div class="dc-label">Active Customers</div><div class="dc-value">1,847</div><div class="dc-change up">↑ 8.1% vs Sep</div></div><div class="diag-card"><div class="dc-label">New Customers</div><div class="dc-value green">+206</div><div class="dc-change up">+12% vs Sep</div></div><div class="diag-card"><div class="dc-label">Churned Customers</div><div class="dc-value red">−68</div><div class="dc-change down">−5.2% vs Sep</div></div><div class="diag-card"><div class="dc-label">Net Growth</div><div class="dc-value green">+138</div><div class="dc-change up">+7.4% vs Sep</div></div></div><div class="diag-side"><div class="diag-side-card"><h3>Customer Mix</h3><div class="sc-row"><span class="scl">Enterprise</span><span class="scr">48%</span></div><div class="sc-row"><span class="scl">SMB</span><span class="scr">34%</span></div><div class="sc-row"><span class="scl">Individual</span><span class="scr">18%</span></div></div></div></div></div>
-            <div class="diag-pane hidden" data-diag="retention"><div class="diag-grid"><div class="diag-cards"><div class="diag-card"><div class="dc-label">Retention Rate</div><div class="dc-value green">95.8%</div><div class="dc-change up">+0.6pp vs Sep</div></div><div class="diag-card"><div class="dc-label">Churn Rate</div><div class="dc-value red">4.2%</div><div class="dc-change down">−0.8pp vs Sep</div></div><div class="diag-card"><div class="dc-label">Customer LTV</div><div class="dc-value">€2,840</div><div class="dc-change up">+12.1% YoY</div></div><div class="diag-card"><div class="dc-label">Revenue at Risk</div><div class="dc-value red">€48K/yr</div><div class="dc-change down">From churn</div></div></div><div class="diag-side"><div class="diag-side-card"><h3>Churn Breakdown</h3><div class="sc-row"><span class="scl">SMB Monthly</span><span class="scr" style="color:var(--red)">7.2%</span></div><div class="sc-row"><span class="scl">Enterprise</span><span class="scr" style="color:var(--green)">2.1%</span></div><div class="sc-row"><span class="scl">Annual Plans</span><span class="scr" style="color:var(--green)">1.4%</span></div></div></div></div></div>
-            <div class="diag-pane hidden" data-diag="channels"><div class="diag-grid"><div class="diag-cards"><div class="diag-card"><div class="dc-label">CAC</div><div class="dc-value orange">€42</div><div class="dc-change down">+14% vs Sep</div></div><div class="diag-card"><div class="dc-label">Organic CAC</div><div class="dc-value green">€31</div><div class="dc-change up">−6% vs Sep</div></div><div class="diag-card"><div class="dc-label">Paid CAC</div><div class="dc-value red">€58</div><div class="dc-change down">+18% vs Sep</div></div><div class="diag-card"><div class="dc-label">LTV:CAC Ratio</div><div class="dc-value">67.6x</div><div class="dc-change up">Healthy</div></div></div><div class="diag-side"><div class="diag-side-card"><h3>Channel Efficiency</h3><div class="sc-row"><span class="scl">Organic</span><span class="scr" style="color:var(--green)">Best</span></div><div class="sc-row"><span class="scl">Content</span><span class="scr" style="color:var(--green)">Improving</span></div><div class="sc-row"><span class="scl">Social Ads</span><span class="scr" style="color:var(--red)">Needs review</span></div></div></div></div></div>
+            <div class="diag-pane" id="pane-revenue" role="tabpanel" aria-labelledby="tab-revenue" tabindex="0" data-diag="revenue"><div class="diag-grid"><div class="diag-cards"><div class="diag-card"><div class="dc-label">Gross Revenue</div><div class="dc-value blue">€284,650</div><div class="dc-change up">↑ 12.3% vs Sep</div></div><div class="diag-card"><div class="dc-label">Gross Margin</div><div class="dc-value green">60%</div><div class="dc-change up">+2.1pp vs Sep</div></div><div class="diag-card"><div class="dc-label">Net Profit</div><div class="dc-value green">€102,474</div><div class="dc-change up">↑ 15.7% vs Sep</div></div><div class="diag-card"><div class="dc-label">Nov Forecast</div><div class="dc-value blue">€312K</div><div class="dc-change up">+9.6% vs Oct</div></div></div><div class="diag-side"><div class="diag-side-card"><h3>Cost Breakdown</h3><div class="sc-row"><span class="scl">COGS</span><span class="scr" style="color:var(--red)">€113,860</span></div><div class="sc-row"><span class="scl">Operating Costs</span><span class="scr" style="color:var(--orange)">€68,316</span></div><div class="sc-total"><span class="scl">Total Costs</span><span class="scr">€182,176</span></div></div></div></div></div>
+            <div class="diag-pane hidden" id="pane-customers" role="tabpanel" aria-labelledby="tab-customers" tabindex="0" data-diag="customers"><div class="diag-grid"><div class="diag-cards"><div class="diag-card"><div class="dc-label">Active Customers</div><div class="dc-value">1,847</div><div class="dc-change up">↑ 8.1% vs Sep</div></div><div class="diag-card"><div class="dc-label">New Customers</div><div class="dc-value green">+206</div><div class="dc-change up">+12% vs Sep</div></div><div class="diag-card"><div class="dc-label">Churned Customers</div><div class="dc-value red">−68</div><div class="dc-change down">−5.2% vs Sep</div></div><div class="diag-card"><div class="dc-label">Net Growth</div><div class="dc-value green">+138</div><div class="dc-change up">+7.4% vs Sep</div></div></div><div class="diag-side"><div class="diag-side-card"><h3>Customer Mix</h3><div class="sc-row"><span class="scl">Enterprise</span><span class="scr">48%</span></div><div class="sc-row"><span class="scl">SMB</span><span class="scr">34%</span></div><div class="sc-row"><span class="scl">Individual</span><span class="scr">18%</span></div></div></div></div></div>
+            <div class="diag-pane hidden" id="pane-retention" role="tabpanel" aria-labelledby="tab-retention" tabindex="0" data-diag="retention"><div class="diag-grid"><div class="diag-cards"><div class="diag-card"><div class="dc-label">Retention Rate</div><div class="dc-value green">95.8%</div><div class="dc-change up">+0.6pp vs Sep</div></div><div class="diag-card"><div class="dc-label">Churn Rate</div><div class="dc-value red">4.2%</div><div class="dc-change down">−0.8pp vs Sep</div></div><div class="diag-card"><div class="dc-label">Customer LTV</div><div class="dc-value">€2,840</div><div class="dc-change up">+12.1% YoY</div></div><div class="diag-card"><div class="dc-label">Revenue at Risk</div><div class="dc-value red">€48K/yr</div><div class="dc-change down">From churn</div></div></div><div class="diag-side"><div class="diag-side-card"><h3>Churn Breakdown</h3><div class="sc-row"><span class="scl">SMB Monthly</span><span class="scr" style="color:var(--red)">7.2%</span></div><div class="sc-row"><span class="scl">Enterprise</span><span class="scr" style="color:var(--green)">2.1%</span></div><div class="sc-row"><span class="scl">Annual Plans</span><span class="scr" style="color:var(--green)">1.4%</span></div></div></div></div></div>
+            <div class="diag-pane hidden" id="pane-channels" role="tabpanel" aria-labelledby="tab-channels" tabindex="0" data-diag="channels"><div class="diag-grid"><div class="diag-cards"><div class="diag-card"><div class="dc-label">CAC</div><div class="dc-value orange">€42</div><div class="dc-change down">+14% vs Sep</div></div><div class="diag-card"><div class="dc-label">Organic CAC</div><div class="dc-value green">€31</div><div class="dc-change up">−6% vs Sep</div></div><div class="diag-card"><div class="dc-label">Paid CAC</div><div class="dc-value red">€58</div><div class="dc-change down">+18% vs Sep</div></div><div class="diag-card"><div class="dc-label">LTV:CAC Ratio</div><div class="dc-value">67.6x</div><div class="dc-change up">Healthy</div></div></div><div class="diag-side"><div class="diag-side-card"><h3>Channel Efficiency</h3><div class="sc-row"><span class="scl">Organic</span><span class="scr" style="color:var(--green)">Best</span></div><div class="sc-row"><span class="scl">Content</span><span class="scr" style="color:var(--green)">Improving</span></div><div class="sc-row"><span class="scl">Social Ads</span><span class="scr" style="color:var(--red)">Needs review</span></div></div></div></div></div>
           </section>
         </div>
 
@@ -564,13 +567,13 @@
             <div class="chart-hdr"><h2>Revenue &amp; Forecast</h2><div class="legend"><span class="act">Actual</span><span class="fct">Forecast</span><span class="tgt">Target</span></div></div>
             <div class="chart-body"><canvas id="revSectionChart" aria-label="Revenue and forecast chart" role="img"></canvas></div>
           </div>
-          <div class="seg-control" role="tablist">
-            <button class="seg-btn active" role="tab" onclick="setRevTab(this,'revRev')">Revenue</button>
-            <button class="seg-btn" role="tab" onclick="setRevTab(this,'revCosts')">Costs</button>
-            <button class="seg-btn" role="tab" onclick="setRevTab(this,'revMargin')">Margin</button>
-            <button class="seg-btn" role="tab" onclick="setRevTab(this,'revForecast')">Forecast</button>
+          <div class="seg-control" role="tablist" aria-label="Revenue detail">
+            <button class="seg-btn active" id="revtab-revenue" role="tab" aria-selected="true" aria-controls="rev-pane-revenue" tabindex="0" onclick="setRevTab(this,'revRev')">Revenue</button>
+            <button class="seg-btn" id="revtab-costs" role="tab" aria-selected="false" aria-controls="rev-pane-costs" tabindex="-1" onclick="setRevTab(this,'revCosts')">Costs</button>
+            <button class="seg-btn" id="revtab-margin" role="tab" aria-selected="false" aria-controls="rev-pane-margin" tabindex="-1" onclick="setRevTab(this,'revMargin')">Margin</button>
+            <button class="seg-btn" id="revtab-forecast" role="tab" aria-selected="false" aria-controls="rev-pane-forecast" tabindex="-1" onclick="setRevTab(this,'revForecast')">Forecast</button>
           </div>
-          <div class="rev-pane" data-revtab="revRev">
+          <div class="rev-pane" id="rev-pane-revenue" role="tabpanel" aria-labelledby="revtab-revenue" tabindex="0" data-revtab="revRev">
             <div class="diag-cards" style="grid-template-columns:1fr 1fr 1fr 1fr">
               <div class="diag-card"><div class="dc-label">Gross Revenue</div><div class="dc-value blue">€284,650</div><div class="dc-change up">↑ 12.3% MoM</div></div>
               <div class="diag-card"><div class="dc-label">Net Revenue</div><div class="dc-value green">€267,780</div><div class="dc-change up">↑ 11.8% MoM</div></div>
@@ -578,7 +581,7 @@
               <div class="diag-card"><div class="dc-label">Expansion Revenue</div><div class="dc-value green">€22,150</div><div class="dc-change up">↑ 18.4% MoM</div></div>
             </div>
           </div>
-          <div class="rev-pane hidden" data-revtab="revCosts">
+          <div class="rev-pane hidden" id="rev-pane-costs" role="tabpanel" aria-labelledby="revtab-costs" tabindex="0" data-revtab="revCosts">
             <div class="diag-cards" style="grid-template-columns:1fr 1fr 1fr 1fr">
               <div class="diag-card"><div class="dc-label">COGS</div><div class="dc-value red">€113,860</div><div class="dc-change down">+4.1% MoM</div></div>
               <div class="diag-card"><div class="dc-label">Operating Costs</div><div class="dc-value orange">€68,316</div><div class="dc-change down">+3.2% MoM</div></div>
@@ -586,7 +589,7 @@
               <div class="diag-card"><div class="dc-label">Total Costs</div><div class="dc-value red">€214,576</div><div class="dc-change down">+4.7% MoM</div></div>
             </div>
           </div>
-          <div class="rev-pane hidden" data-revtab="revMargin">
+          <div class="rev-pane hidden" id="rev-pane-margin" role="tabpanel" aria-labelledby="revtab-margin" tabindex="0" data-revtab="revMargin">
             <div class="diag-cards" style="grid-template-columns:1fr 1fr 1fr 1fr">
               <div class="diag-card"><div class="dc-label">Gross Margin</div><div class="dc-value green">60%</div><div class="dc-change up">+2.1pp</div></div>
               <div class="diag-card"><div class="dc-label">Net Margin</div><div class="dc-value green">36%</div><div class="dc-change up">+1.8pp</div></div>
@@ -594,7 +597,7 @@
               <div class="diag-card"><div class="dc-label">Profit per Customer</div><div class="dc-value green">€55.50</div><div class="dc-change up">+7.1%</div></div>
             </div>
           </div>
-          <div class="rev-pane hidden" data-revtab="revForecast">
+          <div class="rev-pane hidden" id="rev-pane-forecast" role="tabpanel" aria-labelledby="revtab-forecast" tabindex="0" data-revtab="revForecast">
             <div class="diag-cards" style="grid-template-columns:1fr 1fr 1fr 1fr">
               <div class="diag-card"><div class="dc-label">Next Month Forecast</div><div class="dc-value blue">€312K</div><div class="dc-change up">+9.6% vs Oct</div></div>
               <div class="diag-card"><div class="dc-label">Forecast Confidence</div><div class="dc-value green">85%</div><div class="dc-change up">High</div></div>
@@ -640,11 +643,11 @@
         <!-- ═══ INSIGHTS ═══ -->
         <div class="section hidden" id="sec-insights">
           <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-            <div class="seg-control" role="tablist">
-              <button class="seg-btn" onclick="setInsightView(this,'daily')">Daily</button>
-              <button class="seg-btn active" onclick="setInsightView(this,'weekly')">Weekly</button>
-              <button class="seg-btn" onclick="setInsightView(this,'monthly')">Monthly</button>
-              <button class="seg-btn" onclick="setInsightView(this,'yearly')">Yearly</button>
+            <div class="seg-control" role="group" aria-label="Insight period">
+              <button class="seg-btn" type="button" aria-pressed="false" onclick="setInsightView(this,'daily')">Daily</button>
+              <button class="seg-btn active" type="button" aria-pressed="true" onclick="setInsightView(this,'weekly')">Weekly</button>
+              <button class="seg-btn" type="button" aria-pressed="false" onclick="setInsightView(this,'monthly')">Monthly</button>
+              <button class="seg-btn" type="button" aria-pressed="false" onclick="setInsightView(this,'yearly')">Yearly</button>
             </div>
           </div>
           <div class="insights-panel" style="flex:1">
@@ -665,18 +668,19 @@
         <!-- ═══ REPORTS ═══ -->
         <div class="section hidden" id="sec-reports">
           <div class="report-grid">
-            <div class="report-card"><h3>Executive Summary</h3><p>Weekly snapshot of revenue, customers, churn, and AI recommendations.</p><button class="rc-btn" onclick="alert('Generating Executive Summary…')">Generate</button></div>
-            <div class="report-card"><h3>Revenue Forecast</h3><p>Actuals, forecast, target gap, and margin outlook with trend analysis.</p><button class="rc-btn" onclick="alert('Generating Revenue Forecast…')">Generate</button></div>
-            <div class="report-card"><h3>Customer Health</h3><p>Retention, churn drivers, health score, and segment risk breakdown.</p><button class="rc-btn" onclick="alert('Generating Customer Health…')">Generate</button></div>
-            <div class="report-card"><h3>Channel Efficiency</h3><p>CAC, LTV:CAC ratio, paid vs organic performance comparison.</p><button class="rc-btn" onclick="alert('Generating Channel Efficiency…')">Generate</button></div>
+            <div class="report-card"><h3>Executive Summary</h3><p>Weekly snapshot of revenue, customers, churn, and AI recommendations.</p><button class="rc-btn" onclick="demoNotice(this, 'Report generation is not available in this demo.')">Generate</button></div>
+            <div class="report-card"><h3>Revenue Forecast</h3><p>Actuals, forecast, target gap, and margin outlook with trend analysis.</p><button class="rc-btn" onclick="demoNotice(this, 'Report generation is not available in this demo.')">Generate</button></div>
+            <div class="report-card"><h3>Customer Health</h3><p>Retention, churn drivers, health score, and segment risk breakdown.</p><button class="rc-btn" onclick="demoNotice(this, 'Report generation is not available in this demo.')">Generate</button></div>
+            <div class="report-card"><h3>Channel Efficiency</h3><p>CAC, LTV:CAC ratio, paid vs organic performance comparison.</p><button class="rc-btn" onclick="demoNotice(this, 'Report generation is not available in this demo.')">Generate</button></div>
           </div>
-          <div class="chart-card" style="border:1px solid var(--border)"><div class="chart-hdr"><h2>Recent Exports</h2></div>
+          <p id="demoActionStatus" class="demo-action-status" role="status" aria-live="polite"></p>
+          <div class="chart-card" style="border:1px solid var(--border)"><div class="chart-hdr"><h2>Sample exports (demo data)</h2></div>
             <div style="padding:4px 0"><table class="export-table">
               <thead><tr><th>Report</th><th>Format</th><th>Created</th><th>Status</th><th>Action</th></tr></thead>
               <tbody>
-                <tr><td>Executive Summary</td><td>PDF</td><td>Today</td><td><span class="status-ready">Ready</span></td><td><button class="action-btn" onclick="alert('Downloading…')">Download</button></td></tr>
-                <tr><td>Revenue Forecast</td><td>CSV</td><td>Yesterday</td><td><span class="status-ready">Ready</span></td><td><button class="action-btn" onclick="alert('Downloading…')">Download</button></td></tr>
-                <tr><td>Customer Health</td><td>PDF</td><td>3 days ago</td><td><span class="status-processing">Processing</span></td><td><button class="action-btn" onclick="alert('Viewing…')">View</button></td></tr>
+                <tr><td>Executive Summary</td><td>PDF</td><td>Demo</td><td><span class="status-ready">Ready</span></td><td><button class="action-btn" onclick="demoNotice(this, 'Downloads are not available in this demo.')">Download</button></td></tr>
+                <tr><td>Revenue Forecast</td><td>CSV</td><td>Demo</td><td><span class="status-ready">Ready</span></td><td><button class="action-btn" onclick="demoNotice(this, 'Downloads are not available in this demo.')">Download</button></td></tr>
+                <tr><td>Customer Health</td><td>PDF</td><td>Demo</td><td><span class="status-processing">Processing</span></td><td><button class="action-btn" onclick="demoNotice(this, 'Viewing is not available in this demo.')">View</button></td></tr>
               </tbody>
             </table></div>
           </div>
@@ -690,6 +694,15 @@
 
 <script>
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// The report and export cards are interface samples, not working exports. Say so in the page
+// instead of firing an alert that pretends something was generated or downloaded.
+function demoNotice(button, message) {
+  const status = document.getElementById('demoActionStatus');
+  if (!status) return;
+  status.textContent = message;
+  status.setAttribute('data-action', (button && button.textContent ? button.textContent.trim() : ''));
+}
 // ═══════════════════════════════════════
 // STATE
 // ═══════════════════════════════════════
@@ -728,31 +741,31 @@ function setActiveSection(section) {
   const controls = document.getElementById('headerControls');
   if (section === 'customers') {
     controls.innerHTML = `
-      <div class="h-btn ${custDateRange==='sep'?'active':''}" onclick="setCustDate('sep')">Sep</div>
-      <div class="h-btn ${custDateRange==='oct'?'active':''}" onclick="setCustDate('oct')">Oct</div>
-      <div class="h-btn ${custDateRange==='q3'?'active':''}" onclick="setCustDate('q3')">Q3</div>
-      <div class="h-btn ${custDateRange==='q4'?'active':''}" onclick="setCustDate('q4')">Q4</div>
-      <div class="h-btn ${custSegment==='all'?'active':''}" onclick="setCustSegment('all')">All</div>
-      <div class="h-btn ${custSegment==='enterprise'?'active':''}" onclick="setCustSegment('enterprise')">Enterprise</div>
-      <div class="h-btn ${custSegment==='smb'?'active':''}" onclick="setCustSegment('smb')">SMB</div>
-      <div class="h-btn ${custSegment==='individual'?'active':''}" onclick="setCustSegment('individual')">Individual</div>
+      <button class="h-btn ${custDateRange==='sep'?'active':''}" type="button" aria-pressed="${custDateRange==='sep'}" onclick="setCustDate('sep')">Sep</button>
+      <button class="h-btn ${custDateRange==='oct'?'active':''}" type="button" aria-pressed="${custDateRange==='oct'}" onclick="setCustDate('oct')">Oct</button>
+      <button class="h-btn ${custDateRange==='q3'?'active':''}" type="button" aria-pressed="${custDateRange==='q3'}" onclick="setCustDate('q3')">Q3</button>
+      <button class="h-btn ${custDateRange==='q4'?'active':''}" type="button" aria-pressed="${custDateRange==='q4'}" onclick="setCustDate('q4')">Q4</button>
+      <button class="h-btn ${custSegment==='all'?'active':''}" type="button" aria-pressed="${custSegment==='all'}" onclick="setCustSegment('all')">All</button>
+      <button class="h-btn ${custSegment==='enterprise'?'active':''}" type="button" aria-pressed="${custSegment==='enterprise'}" onclick="setCustSegment('enterprise')">Enterprise</button>
+      <button class="h-btn ${custSegment==='smb'?'active':''}" type="button" aria-pressed="${custSegment==='smb'}" onclick="setCustSegment('smb')">SMB</button>
+      <button class="h-btn ${custSegment==='individual'?'active':''}" type="button" aria-pressed="${custSegment==='individual'}" onclick="setCustSegment('individual')">Individual</button>
     `;
   } else {
     controls.innerHTML = `
-      <div class="h-btn-wrap"><div class="h-btn" role="button" onclick="toggleDatepicker()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> <span id="dpLabel">Oct 1 – Oct 31</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <div class="h-btn-wrap"><button class="h-btn" type="button" id="dpTrigger" aria-haspopup="true" aria-expanded="false" aria-controls="dpPopup" onclick="toggleDatepicker()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> <span id="dpLabel">Oct 1 – Oct 31</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div class="dp-popup" id="dpPopup">
           <div class="dp-header"><button onclick="dpMonth(-1)" style="background:none;border:none;cursor:pointer;font-size:14px;color:var(--text2)">‹</button><span class="dp-month" id="dpMonthLabel"></span><button onclick="dpMonth(1)" style="background:none;border:none;cursor:pointer;font-size:14px;color:var(--text2)">›</button></div>
           <div class="dp-days" id="dpDays"></div>
           <div class="dp-footer"><button onclick="closeDatepicker()">Cancel</button><button class="dp-apply" onclick="applyDatepicker()">Apply</button></div>
         </div></div>
-      <div class="h-btn-wrap"><div class="h-btn" role="button" onclick="toggleSegDropdown()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg> <span id="segLabel">All segments</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <div class="h-btn-wrap"><button class="h-btn" type="button" id="segTrigger" aria-haspopup="true" aria-expanded="false" aria-controls="segDropdown" onclick="toggleSegDropdown()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg> <span id="segLabel">All segments</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div class="dropdown-menu" id="segDropdown">
           <button class="dropdown-item active" data-seg="all" onclick="selectSegment('all')">All segments <span class="di-check"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M5 12l5 5l10 -10" /></svg></span></button>
           <button class="dropdown-item" data-seg="enterprise" onclick="selectSegment('enterprise')">Enterprise <span class="di-check"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M5 12l5 5l10 -10" /></svg></span></button>
           <button class="dropdown-item" data-seg="smb" onclick="selectSegment('smb')">SMB <span class="di-check"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M5 12l5 5l10 -10" /></svg></span></button>
           <button class="dropdown-item" data-seg="individual" onclick="selectSegment('individual')">Individual <span class="di-check"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M5 12l5 5l10 -10" /></svg></span></button>
         </div></div>
-      <div class="h-btn primary" role="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Export</div>
+      <button class="h-btn primary" type="button" onclick="demoNotice(this, 'Export is not available in this demo.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Export</button>
     `;
     dpViewMonth = new Date().getMonth();
     dpViewYear = new Date().getFullYear();
@@ -771,7 +784,11 @@ function setCustDate(range) {
   custDateRange = range;
   document.querySelectorAll('#headerControls .h-btn').forEach(b => {
     const txt = b.textContent.trim().toLowerCase();
-    b.classList.toggle('active', ['sep','oct','q3','q4'].includes(txt) ? txt===range : b.classList.contains('active'));
+    if (['sep','oct','q3','q4'].includes(txt)) {
+      const on = txt === range;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    }
   });
   const labels = {sep:'Sep', oct:'Oct', q3:'Q3', q4:'Q4'};
   const data = {
@@ -792,7 +809,9 @@ function setCustSegment(seg) {
   custSegment = seg;
   document.querySelectorAll('#headerControls .h-btn').forEach(b => {
     const t = b.textContent.trim().toLowerCase();
-    b.classList.toggle('active', ['all','enterprise','smb','individual'].includes(t) ? t===seg : false);
+    const on = ['all','enterprise','smb','individual'].includes(t) && t === seg;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
   });
 }
 
@@ -801,7 +820,10 @@ function setCustSegment(seg) {
 // ═══════════════════════════════════════
 function toggleSegDropdown() {
   closeDatepicker();
-  document.getElementById('segDropdown').classList.toggle('open');
+  const menu = document.getElementById('segDropdown');
+  const open = menu.classList.toggle('open');
+  const trigger = document.getElementById('segTrigger');
+  if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 
 function selectSegment(seg) {
@@ -859,15 +881,21 @@ function updateSegmentUI() {
 // ═══════════════════════════════════════
 function toggleDatepicker() {
   document.getElementById('segDropdown').classList.remove('open');
+  const segTrigger = document.getElementById('segTrigger');
+  if (segTrigger) segTrigger.setAttribute('aria-expanded', 'false');
   const popup = document.getElementById('dpPopup');
   if (popup.classList.contains('open')) { closeDatepicker(); return; }
   dpTempStart = dpStart;
   dpTempEnd = dpEnd;
   popup.classList.add('open');
+  const trigger = document.getElementById('dpTrigger');
+  if (trigger) trigger.setAttribute('aria-expanded', 'true');
 }
 
 function closeDatepicker() {
   document.getElementById('dpPopup').classList.remove('open');
+  const trigger = document.getElementById('dpTrigger');
+  if (trigger) trigger.setAttribute('aria-expanded', 'false');
 }
 
 function dpMonth(delta) {
@@ -950,8 +978,51 @@ document.addEventListener('click', function(e) {
   // Close popups on outside click
   if (!e.target.closest('.h-btn-wrap')) {
     document.querySelectorAll('.dropdown-menu, .dp-popup').forEach(el => el.classList.remove('open'));
+    const dpT = document.getElementById('dpTrigger');
+    const segT = document.getElementById('segTrigger');
+    if (dpT) dpT.setAttribute('aria-expanded', 'false');
+    if (segT) segT.setAttribute('aria-expanded', 'false');
   }
 });
+
+// Escape closes whichever popup is open and returns focus to its trigger.
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  const dp = document.getElementById('dpPopup');
+  const seg = document.getElementById('segDropdown');
+  if (dp && dp.classList.contains('open')) {
+    closeDatepicker();
+    const t = document.getElementById('dpTrigger');
+    if (t) t.focus();
+    return;
+  }
+  if (seg && seg.classList.contains('open')) {
+    seg.classList.remove('open');
+    const t = document.getElementById('segTrigger');
+    if (t) { t.setAttribute('aria-expanded', 'false'); t.focus(); }
+  }
+});
+
+// Roving focus for the tablists: arrow keys move between tabs and activate them.
+function wireTabs() {
+  document.querySelectorAll('[role="tablist"]').forEach(function (list) {
+    const tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    tabs.forEach(function (tab) {
+      tab.addEventListener('keydown', function (e) {
+        const i = tabs.indexOf(tab);
+        let next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (!next) return;
+        e.preventDefault();
+        next.focus();
+        next.click();
+      });
+    });
+  });
+}
 
 // ═══════════════════════════════════════
 // DIAGNOSTIC TAB
@@ -959,8 +1030,10 @@ document.addEventListener('click', function(e) {
 function setDiagTab(tab) {
   activeDiagTab = tab;
   document.querySelectorAll('.bottom-sect .seg-btn').forEach(b => {
-    b.classList.toggle('active', b.textContent.trim().toLowerCase() === tab);
-    b.setAttribute('aria-selected', b.textContent.trim().toLowerCase() === tab);
+    const on = b.textContent.trim().toLowerCase() === tab;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', String(on));
+    b.setAttribute('tabindex', on ? '0' : '-1');
   });
   document.querySelectorAll('.bottom-sect .diag-pane').forEach(p => {
     p.classList.toggle('hidden', p.dataset.diag !== tab);
@@ -981,8 +1054,12 @@ function setRevFilter(btn, group, val) {
 
 function setRevTab(btn, tabId) {
   activeRevTab = tabId;
-  document.querySelectorAll('#sec-revenue .seg-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  document.querySelectorAll('#sec-revenue .seg-btn').forEach(b => {
+    const on = b === btn;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', String(on));
+    b.setAttribute('tabindex', on ? '0' : '-1');
+  });
   document.querySelectorAll('#sec-revenue .rev-pane').forEach(p => p.classList.add('hidden'));
   document.querySelector(`#sec-revenue .rev-pane[data-revtab="${tabId}"]`).classList.remove('hidden');
 }
@@ -993,9 +1070,9 @@ function setRevTab(btn, tabId) {
 const insightData = {
   daily: {
     period: 'Daily view',
-    content: `<div class="isect"><div class="isect-title">Today's Anomalies</div>
-      <div class="iitem"><div class="ii-top"><div class="ii-dot red"></div><span class="ii-title">Revenue dip detected</span></div><div class="ii-desc">Today's revenue is 8% below the 7-day average. Likely caused by a temporary drop in enterprise renewals.</div><div class="ii-foot red">Action: Check renewals pipeline</div></div>
-      <div class="iitem"><div class="ii-top"><div class="ii-dot amber"></div><span class="ii-title">Support ticket spike</span></div><div class="ii-desc">Support volume up 22% today. Mainly billing-related queries after the pricing page update.</div></div></div>
+    content: `<div class="isect"><div class="isect-title">Anomalies in the sample</div>
+      <div class="iitem"><div class="ii-top"><div class="ii-dot red"></div><span class="ii-title">Revenue dip detected</span></div><div class="ii-desc">Sample revenue is 8% below the 7-day average. Likely caused by a temporary drop in enterprise renewals.</div><div class="ii-foot red">Action: Check renewals pipeline</div></div>
+      <div class="iitem"><div class="ii-top"><div class="ii-dot amber"></div><span class="ii-title">Support ticket spike</span></div><div class="ii-desc">Support volume up 22% in the sample. Mainly billing-related queries after the pricing page update.</div></div></div>
       <div class="isect"><div class="isect-title">Urgent Actions</div>
       <div class="iitem"><div class="ii-top"><div class="ii-dot blue"></div><span class="ii-title">Review enterprise renewals queue</span></div><div class="ii-desc">3 enterprise accounts pending renewal this week. Contact assigned CSMs.</div></div></div>`
   },
@@ -1030,8 +1107,11 @@ const insightData = {
 
 function setInsightView(btn, view) {
   activeInsightView = view;
-  document.querySelectorAll('#sec-insights .seg-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  document.querySelectorAll('#sec-insights .seg-btn').forEach(b => {
+    const on = b === btn;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
   const data = insightData[view];
   document.getElementById('insightPeriod').textContent = data.period;
   document.getElementById('insightContent').innerHTML = data.content;
@@ -1041,8 +1121,11 @@ function setInsightView(btn, view) {
 // MOBILE SIDEBAR TOGGLE
 // ═══════════════════════════════════════
 function toggleSidebar() {
-  document.querySelector('.sidebar').classList.toggle('open');
+  const sidebar = document.querySelector('.sidebar');
+  const open = sidebar.classList.toggle('open');
   document.querySelector('.sb-backdrop').classList.toggle('show');
+  const burger = document.querySelector('.hamburger');
+  if (burger) burger.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 
 // ═══════════════════════════════════════
@@ -1194,6 +1277,8 @@ function rebuildSectionCharts() {
   if (custChart) custChart.resize();
 }
 
+wireTabs();
+setActiveSection('overview');
 initCharts();
 applyDashboardFilters();
 </script>
