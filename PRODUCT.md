@@ -25,7 +25,7 @@ legal page, 404 page, OG card and `Organization` logo all use it. The bare mark 
 chat avatar.
 
 The visual layer is the pre-redesign one: the hero carries the cobalt-to-teal gradient word, three
-blurred colour fields, the pulse dot, the raised 12px gradient panel and the gradient action; the
+blurred colour fields, the raised 12px gradient panel and the gradient action; the
 Readiness Ladder is the one dark band; the Zero-Risk Pilot is the cobalt-tint band; the chat keeps
 the teal assistant bubble. The sections below the hero stay flat and border-first.
 
@@ -207,3 +207,9 @@ at the owner's direction: the blurred fields, pulse, gradient word, raised gradi
 gradient action are back, while the fixed h1, company voice, nav form CTA, labelled proof and footer
 remain. The palette uses the board's cobalt, teal, sand and asset ink `#111111`, the page ink
 `#11181D` and the owner's `#FBFBFA` paper.
+
+On 2026-11-28 the owner removed the eyebrow pill ("AI & data systems for business") and the pulse dot
+inside it, from the hero. The headline is now the first element in the hero and took the pill's slot in
+the entrance cascade; the line "AI and data systems for business" still runs in the footer and in the
+`Organization` structured data, so nothing that search engines or a reader at the bottom of the page
+relied on was lost.

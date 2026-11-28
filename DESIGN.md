@@ -10,8 +10,10 @@ with no site navigation of their own. Caveat is the one exception: it is declare
 
 A B2B services landing page for sceptical SMB operators, in an editorial trust-first language,
 built with native CSS and SVG only. Dials: variance 6, motion 6, density 3. The visual layer is the
-pre-redesign hero — cobalt-to-teal gradient word, three blurred colour fields, a pulse dot, a raised
-gradient panel and a gradient action — over the flat, border-first sections below it.
+pre-redesign hero — cobalt-to-teal gradient word, three blurred colour fields, a raised gradient panel
+and a gradient action — over the flat, border-first sections below it. The eyebrow pill that used to
+sit above the headline, and the pulse dot inside it, were removed at the owner's direction on
+2026-11-28; the headline is now the first thing in the hero.
 
 ## Palette - "Cobalt + Paper"
 
@@ -70,14 +72,30 @@ Rules:
 | Body / UI | Inter 400-600 | everything else |
 | Figures | Inter, `font-variant-numeric: tabular-nums` | prices and tables. The illustrative case figures are Fraunces display |
 
-Scale (desktop): `h1` clamp(36px, 5.4vw, 62px) / 1.08 / -0.02em; `h2` clamp(25px, 3.1vw, 38px) /
-1.12; `h3` 18px/600 Inter; body 16px/1.7; small 14px; label 11px uppercase `.1em`. Two exceptions,
-both briefed: the hero proof line sits at 15px/600 in `--ink` rather than 13.5px/500 in `--ink-2`, and
-the diagram's column captions sit at 13px/700 in `--ink` rather than 11px/600 in `--ink-3`.
+Scale (desktop, quoted at the 16 px default root): `h1` clamp(2.25rem, 5.4vw, 3.875rem) / 1.08 /
+-0.02em; `h2` clamp(1.5625rem, 3.1vw, 2.375rem) / 1.12; `h3` 1.125rem/600 Inter; body 1rem/1.7;
+small 0.875rem; label 0.6875rem uppercase `.1em`. Two exceptions, both briefed: the hero proof line
+sits at 0.9375rem/600 in `--ink` rather than 0.84375rem/500 in `--ink-2`, and the diagram's column
+captions sit at 0.8125rem/700 in `--ink` rather than 0.6875rem/600 in `--ink-3`.
+
+Every size is in `rem` and the page carries `<meta name="text-scale" content="scale">`, so the whole
+scale follows a reader who has set a larger text size at OS level; nothing sets the root font size.
+The fluid bounds keep a rem term for the same reason. Two things stay in px on purpose: the hero
+diagram's `font:` label shorthands and the figures' numerals, which are SVG user units inside fixed
+geometry, and both are repeated as HTML text. Verified at a 32 px root: no horizontal scroll, no
+clipped text at 1200 px or 390 px wide.
 
 The hero's one coloured word, `work`, is roman Fraunces in the old cobalt-to-teal gradient with a
 hand-drawn underline. A forced-colors fallback restores CanvasText and the underline. Fraunces is
 loaded in roman only, so no italic is requested and no synthetic slant is produced.
+
+Both webfont stacks start with a metric-matched fallback (`Inter fallback`, `Fraunces fallback`) in
+`@font-face` with `size-adjust`, `ascent-override` and `descent-override` taken from canvas
+measurements (Inter: x-height .55, ascent .97, descent .24; Fraunces .44/.98/.26; Arial .52/.91/.21;
+Georgia .48/.92/.22). With the woff2 blocked, every measured block now occupies exactly the same
+height as with it loaded — the 30 px jump in the hero paragraph and the 22 px jump in a figure caption
+are both zero. `font-size-adjust` is set per stack as well, for the case where `local()` misses and the
+stack falls through to `system-ui`.
 
 Fraunces is restricted to display sizes on purpose. Set below ~20px it loses the optical sizing that
 makes it worth loading, and the page starts to look like every other LLM-redesigned site.
@@ -97,12 +115,14 @@ every measurement in this file. If the site is ever rebranded, change the face h
 
 ## Space, shape, depth
 
-- 8 px base. Section padding 96 px desktop / 64 px mobile. Container 1120 px.
+- 8 px base. Section padding 96 px desktop / 64 px mobile. Container 1120 px. The nav is
+  `--nav-h: 4rem` rather than a fixed 64 px, so the sticky offset, the scroll padding and the hero's
+  top gap all follow a reader who has scaled their text.
 - `--r: 6px` for cards, buttons, inputs and tags. The hero panel is the one 12px exception; pills
   use full radius. `--r-bubble: 16px` is reserved for the message bubbles in the chat mock, which
   are speech, not surfaces. No other radius.
-- Below the hero, borders do the work. The hero is the exception: the raised panel, the pill, the
-  primary button and the contact form carry soft ink or cobalt shadows. The sticky nav and the
+- Below the hero, borders do the work. The hero is the exception: the raised panel, the primary
+  button and the contact form carry soft ink or cobalt shadows. The sticky nav and the
   mobile menu use the same overlay shadow.
 - The hero panel is the one raised card: the old cobalt-tint/teal-tint/white/paper-2 gradient,
   a 12px radius, a two-layer ink shadow and a 1s fade from 0.5s. The contact form is a paper card
@@ -111,8 +131,15 @@ every measurement in this file. If the site is ever rebranded, change the face h
   gradient action and a raised panel. The sections below the hero keep the flat, border-first rule.
 - The contact form is the one input surface: fields sit on `--paper-2` inside a `--paper` card with
   the shared `--r`, a `--line-2` hairline and a 2 px `--cobalt` focus ring with 1 px offset. Labels
-  stay above their field at 13 px/600; placeholders are not used, because a placeholder disappears
-  the moment someone types. Its status line is `role="status"` and `aria-live="polite"`, teal on
+  stay above their field at 0.8125rem/600; placeholders are not used, because a placeholder disappears
+  the moment someone types.
+- A field says it is wrong in two ways at once: the border doubles (a 1 px inset ring, so nothing
+  reflows) and a message with an alert icon appears under the field. The state is the browser's own
+  `:user-invalid`, so nothing turns red before the visitor has typed or tried to submit; the script
+  mirrors that into `aria-invalid`, points `aria-describedby` at the message only while it is shown,
+  and reads the message once through a visually hidden polite region on blur. The three required
+  fields carry a `· required` marker that is `aria-hidden` (the `required` attribute already
+  announces it), and the submit button stays enabled so the browser can run that validation. Its status line is `role="status"` and `aria-live="polite"`, teal on
   success, ink on failure — no new colour token is introduced for the error state.
 
 ## Motion
@@ -125,19 +152,24 @@ CSS transitions and animations only, plus one IntersectionObserver for reveals. 
 | `--e-in-out` | `cubic-bezier(.65,0,.35,1)` |
 | durations | tap 140 ms, state 240 ms, reveal 480 ms, hero cascade 1.5 s |
 
-- Only `transform`, `opacity`, `box-shadow`, `offset-distance` and `stroke-dashoffset` animate.
+- Only `transform`, `opacity`, `box-shadow`, `offset-distance`, `stroke-dashoffset` and the colour of
+  a `stroke` or a `fill` animate.
+- The three figures move only under the pointer, with one authored exception: `stack` squares its
+  pile once as it enters the viewport, which is a reveal rather than a loop. Their state changes run
+  0.26 s on `--e-out`.
 - Reveals fire once, on entry, with a 60 ms stagger.
-- Motivated only: hierarchy, sequence, feedback or state change. The hero's blurred fields, pulse,
-  arrow, panel fade and diagram, plus the chat rotation, are the loops. Everything else reveals once.
-- The hero assembles once, on load: pill, each headline line, supporting line, actions and proof
-  checks, then the diagram panel fades in from 0.5 s over 1 s — a 0.05 s to 1.5 s cascade. That is
+- Motivated only: hierarchy, sequence, feedback or state change. The hero's blurred fields, arrow,
+  panel fade and diagram, plus the chat rotation, are the loops. Everything else reveals once.
+- The hero assembles once, on load: each headline line, the supporting line, the actions and the
+  proof checks, then the diagram panel fades in from 0.5 s over 1 s — a 0.05 s to 1.5 s cascade. The
+  headline took the pill's opening slot (0.05 s / 0.17 s / 0.29 s) when the pill was removed, so the
+  page still starts assembling immediately. That is
   the page's one authored entrance; every other section only reveals on entry.
 - The hero arrow draws itself as the actions land (`stroke-dashoffset` on a `pathLength="100"` path,
   0.6 s for the shaft, then 0.34 s for the head), then nudges 4 px towards the button on a 2.8 s loop.
   That loop is kept because the button is the page's only commercial action. Under reduced motion the
   arrow is drawn at full length and stopped.
-- The three blurred fields drift on 22–32 s alternating cycles and the eyebrow pulse rings every
-  2.2 s. Both stop under reduced motion.
+- The three blurred fields drift on 22–32 s alternating cycles, and stop under reduced motion.
 - The headline is fixed: `We put AI engineering / to work on the business / you already run.` The one
   coloured word, `work`, carries the cobalt-to-teal gradient and a hand-drawn underline that draws
   once after the line lands (1.1 s, 0.9 s delay) and does not loop. There is no rotating noun, no
@@ -150,8 +182,8 @@ CSS transitions and animations only, plus one IntersectionObserver for reveals. 
   seconds after that conversation finishes, and loops. Every line lives in the markup, so the playback
   is decoration: with JavaScript off, or under reduced motion, and before it scrolls into view, the
   transcript renders complete and static.
-- The blurred fields, the pulse, the arrow nudge, the hero diagram and the chat rotation are the
-  loops that move without the visitor asking. The use-case rotation holds while the pointer or
+- The blurred fields, the arrow nudge, the hero diagram and the chat rotation are the loops that
+  move without the visitor asking. The use-case rotation holds while the pointer or
   keyboard focus is inside the window or the window is off screen, it stops for good the moment the
   visitor chooses a use case, and it never starts under `prefers-reduced-motion`. The typing dots run
   only while visible.
@@ -160,11 +192,14 @@ CSS transitions and animations only, plus one IntersectionObserver for reveals. 
   the conversation changes; the swap is a 300 ms cross-fade, and the outgoing panel is
   `visibility: hidden` once it has faded, so it leaves the accessibility tree.
 - The primary button and the dashboard screenshot lift 2 px on hover; the button keeps its gradient
-  at rest and goes cobalt-deep on hover. The hero pill, the panel and the form carry their shadows at
-  rest.
-- Under `prefers-reduced-motion: reduce`: every duration collapses, reveals render visible, the
-  blurred fields and the pulse stop, the panel is visible, the accent underline is drawn at full
-  length, and the hero artwork presents a fully drawn still frame.
+  at rest and goes cobalt-deep on hover. The hero panel and the form carry their shadows at rest.
+- Under `prefers-reduced-motion: reduce`: nothing moves. Reveals render visible, the blurred fields
+  stop, the panel is visible, the accent underline is drawn at full length, the hero
+  artwork presents a fully drawn still frame, the chat stops typing, the figure lifts and the hover
+  lifts are removed, and `scroll-behavior` goes back to `auto`. This is handled component by
+  component; there is deliberately no global `animation-duration: .01ms` override, because collapsing
+  every duration makes discrete state changes fire inside other work. Colour transitions are kept:
+  they carry meaning (focus, hover, the lit tread) and moving nothing is the point.
 - `window.addEventListener('scroll', ...)` is banned. Use IntersectionObserver.
 
 ## Disclosure
@@ -191,7 +226,47 @@ hand-written lead, and `aria-hidden` because the button it points at is labelled
 hero diagram is inline in the page, because the page owns its loop (pausing it off screen), its
 reduced-motion still frame, and its labels as real text. Below 1024 px that diagram is replaced by
 the same three examples as a list, because a diagram drawn on a 1000-unit grid scaled into a narrow
-column puts its labels under the legibility floor.
+column puts its labels under the legibility floor. The three axonometric figures under Figures are
+inline for the same reason: the page owns their pointer handling, their reduced-motion still and their
+read-outs.
+
+## Figures
+
+Three axonometric figures carry the sections that had no picture: `stack` beside the lede, `stairs`
+in the Readiness Ladder band, and `rail` in the How we work column. They are drawn to one rule set,
+borrowed from Hairline (`hairline.lucasmarkes.com`): one object, one idea, one gesture, and the
+pointer as the only input.
+
+- **Axonometric, not perspective.** Every figure is inline SVG on a 480 × 384 grid drawn with both
+  horizontal axes at 30° (`x·cos30 − y·cos30`, `(x + y)/2 − z`), so every face is a parallelogram,
+  parallel edges stay parallel, and depth is measured rather than imitated. The geometry is generated
+  once and pasted in as absolute coordinates: no build step, no runtime projection.
+- **Faces, not outlines.** Every face is filled with the plate colour and stroked at 1 px with
+  `vector-effect: non-scaling-stroke`, so the drawing keeps a hairline from a 390 px phone to the
+  1120 px container and hidden geometry stays hidden. `--fig-mid` is a front or top face, `--fig-lo`
+  recedes (sides, ground, week rules), `--fig-hi` is the top page of the pile, and `--fig-lit` —
+  `--cobalt` on paper, `--cobalt-on-dark` in the ink band — is the only colour: the tread or the bar
+  the pointer or the list has chosen. `--fig-tint` fills that face. No new token exists; the band
+  re-points the same custom properties, which is how the stairs invert without a second stylesheet.
+- **The pointer is the only input, and no figure loops.** `stack` squares its pile once as it comes
+  into view (2.6 s, cancelled the moment the pointer arrives), then follows the pointer's x between
+  the loose and the squared position of all eight sheets while the rules fade in on the top page.
+  `stairs` lifts the tread under the pointer and takes its resting state from the rung the accordion
+  has open, so the drawing follows the list. `rail` lifts the nearest bar and reads out its weeks.
+- **The caption is the figure, and its own width decides how it sits.** `.fig` is
+  `container-type: inline-size`: under 24 rem the read-out drops below the caption instead of
+  squeezing it, whatever the viewport is doing.
+- **The caption is the figure.** Each `<figure>` ends in a `figcaption`: one sentence of real copy,
+  and a `fig-read` read-out the script updates (`6 of 8 squared`, `Rung 4 · Predictive Intelligence`,
+  `Pilot / PoC · weeks 2–6`). The read-out is `aria-hidden`, because it repeats the caption and the
+  drawing's `desc`, and a changing label a screen reader cannot act on is noise.
+- **Numbers are part of the drawing.** The six treads and the five bars are numbered in Inter 600 at
+  15 units, which lands near 12 px in the narrowest column, so no width hides them.
+- **Every figure holds with JavaScript off.** The pile is annotated in its loose position, no tread or
+  bar is lit, and the captions still say what they are; the script only adds the pointer, the read-out
+  and the accordion's state.
+- **Reduced motion gets the still drawing.** Nothing starts itself: the pile rests as the loose stack
+  the caption describes, and the other two still answer the pointer.
 
 ## Measurement UI
 

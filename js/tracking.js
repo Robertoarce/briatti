@@ -158,7 +158,9 @@
         body: JSON.stringify(payload),
         credentials: 'omit',
         keepalive: true,
-        mode: 'cors'
+        mode: 'cors',
+        // telemetry must not compete with the page; browsers without fetch priority ignore it
+        priority: 'low'
       })['catch'](function () {
         log('send failed', event);
       });
