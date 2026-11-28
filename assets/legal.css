@@ -227,16 +227,6 @@ td strong { color: var(--ink); }
 .callout p { margin-bottom: 8px; }
 .callout p:last-child { margin-bottom: 0; }
 
-.warn {
-  background: #FDF6E7;
-  border: 1px solid #E8D9B5;
-  border-radius: var(--r);
-  padding: 16px 18px;
-  margin: 0 0 22px;
-}
-.warn p { color: #4A3B1A; margin-bottom: 6px; }
-.warn p:last-child { margin-bottom: 0; }
-
 .identity {
   display: grid;
   gap: 10px;
@@ -257,14 +247,6 @@ td strong { color: var(--ink); }
 }
 .identity dd { font-size: 16px; color: var(--ink-2); }
 .identity dd strong { color: var(--ink); }
-
-.placeholder {
-  background: #FFF3CD;
-  border-bottom: 1px solid #B45309;
-  color: #4A3B1A;
-  font-weight: 600;
-  padding: 0 3px;
-}
 
 footer.site {
   border-top: 1px solid var(--line);

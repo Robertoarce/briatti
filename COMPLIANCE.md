@@ -6,7 +6,14 @@ Status as of 5 November 2026. This is a working record for the site owner and th
 
 The site is not ready to publish until these are resolved:
 
-1. **Legal identity placeholders.** Replace `[[POSTAL_ADDRESS]]`, `[[SIREN]]` and `[[VAT_STATUS]]` in `legal.html`, `privacy.html` and `terms.html`. Replace `[[MAILBOX_PROVIDER_AND_COUNTRY]]` and `[[MAILBOX_DPA_LINK]]` in `privacy.html` and `legal.html` with the mailbox provider's name, country and data-processing terms. Then remove the yellow “Before publication” notices. `node scripts/check-compliance.mjs --strict` fails while any placeholder remains.
+1. ~~**Legal identity placeholders.**~~ **Resolved by owner decision, 2026-11-28.** The operator's
+   postal address, SIREN/SIRET and VAT status were never supplied, so the pages now say the postal
+   address is **available on request**, the SIREN/SIRET and VAT rows are gone, and the mailbox
+   provider is named on request with its data-processing terms. The yellow “Before publication”
+   notices are removed and `node scripts/check-compliance.mjs --strict` passes with no warnings.
+   The open question is a legal one, not a code one: French LCEN practice expects a professional site
+   to publish those details, so if the practice ever relies on this page as its legal notice, the
+   owner should supply them and the rows should come back with real values.
 2. **Lawyer review.** A French lawyer should review the privacy policy, terms, refund table, liability cap, consumer clauses and the data-processing position before publication.
 3. **FormSubmit.** The form relay returned HTTP 522 during the audit on 5 November 2026. The direct email address is printed on every page as a fallback, but the form should be retested (or the relay replaced) before launch.
 
@@ -48,8 +55,8 @@ The site is not ready to publish until these are resolved:
 | 32 | Publish a subprocessor's list | Done | `privacy.html#share` has the full table with purpose, location and safeguard; `legal.html#subprocessors` has the public summary. |
 | 33 | State realistic uptime commitments | Done | `terms.html#uptime`: no uptime guarantee or SLA for the static site; GitHub Pages can fail; the email address works without the relay; any client SLA must be in a signed proposal. |
 | 34 | Remove hidden fees | Done | `terms.html#prices`: EUR, VAT excluded and added at the applicable rate, no hidden fees, third-party costs listed or recharged at cost, no cost over €100 without written approval, travel agreed in writing, estimates are not caps. The site repeats “prices exclude VAT; a price is only fixed in a written proposal.” |
-| 35 | Add business contact details | Partial — blocked on owner | Operator name, legal form, email, publication director and host are published. The postal address, SIREN/SIRET and VAT status are highlighted placeholders because the owner has not supplied them. Under French LCEN rules these should be published, not left “on request”. |
-| 36 | Make no mistakes | Verified, with one warning | `node scripts/check-compliance.mjs` passes every automated check. The only warning is the legal-identity placeholder. Browser checks covered desktop and 375px layouts, form validation, contrast, tab order, arrow keys, Escape and the demo status line. A lawyer still has to review the legal text. |
+| 35 | Add business contact details | Published, details on request | Operator name, legal form, email, publication director and host are published. The postal address is published as “available on request”, the SIREN/SIRET and VAT rows were dropped (2026-11-28 owner decision) and the mailbox provider is named on request. Under French LCEN rules these are normally published rather than offered on request; if the owner supplies them, add them back with real values. |
+| 36 | Make no mistakes | Verified | `node scripts/check-compliance.mjs --strict` passes with no failures and no warnings. Browser checks covered desktop and 375px layouts, form validation, contrast, tab order, arrow keys, Escape and the demo status line. A lawyer still has to review the legal text. |
 | 37 | This is not legal advice — have a lawyer review | Stated | Every legal page ends with a plain-language/not-legal-advice note. The yellow pre-publication notice asks for a qualified lawyer's review. |
 
 ## What was checked and found not to exist
@@ -75,7 +82,7 @@ node scripts/check-compliance.mjs
 node scripts/check-compliance.mjs --strict
 ```
 
-The default run checks alt text, viewport/canonical, external resource loads, cookies/storage/tracking, the FormSubmit-only fetch, internal links and anchors, the consent record, certification claims, the demo's AI/simulation labels, the legal content, the robots policy and the sitemap. It passes with one warning for the legal-identity placeholders. `--strict` turns that warning into a failure, so use it as the publication gate.
+The default run checks alt text, viewport/canonical, external resource loads, cookies/storage/tracking, the FormSubmit-only fetch, internal links and anchors, the consent record, certification claims, the demo's AI/simulation labels, the legal content, the robots policy and the sitemap. It passes clean, and `--strict` now passes too: with the legal-identity placeholders resolved there is nothing left for it to fail on. Keep using it as the publication gate — it fails again the moment a placeholder, a banned claim or a broken link is introduced.
 
 ## Files added or changed
 
